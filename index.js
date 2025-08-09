@@ -65,7 +65,7 @@ app.use('/uploads', express.static('uploads'));
 
 
 // MongoDB Connection and Server Start
-mongoose.connect('mongodb://localhost:27017')
+mongoose.connect('mongodb://127.0.0.1:27017/')
   .then(() => {
     console.log('Connected to MongoDB');
 
@@ -84,4 +84,9 @@ app.use('/api/auth', require('./Routes/auth'));
 app.use('/api/vendor', require('./Routes/vendor'));
 app.use('/api/admin', require('./Routes/adminAuth'));
 app.use('/api/course', require('./Routes/course'));
+app.use('/api/eateries', require('./Routes/eateries'));
+app.use('/api/healthcare', require('./Routes/healthcare'));
+app.use('/api/fashion', require('./Routes/fashion'));
+app.use('/api/accommodations', require('./Routes/accommodation'));
+app.use('/api/retail', require('./Routes/retail'));
 app.use('/api/payment', paymentRoutes);
